@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <title>Caixinha de Surpresas 💝</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
 <body>
   <div id="estrelas"></div>
+  <div id="coracoes-fundo" aria-hidden="true"></div>
+
+  <audio id="musica" loop preload="auto">
+    <source src="audio/Ariana Grande - pov.mp3" type="audio/mpeg" />
+  </audio>
+  <input id="volume" class="volume" type="range" min="0" max="1" step="0.05" value="0.4" aria-label="Volume da música" />
+  <button id="btn-musica" class="btn-musica" type="button" aria-label="Tocar música" title="POV – Ariana Grande">🎵</button>
   <h1>💝 Caixinha de Surpresas 💝</h1>
-  <p>Uma nova surpresa a cada 24 horas...</p>
+  <p class="subtitulo">Uma nova mensagem a cada 24 horas</p>
+  <p id="dias-juntos" class="dias-juntos" hidden></p>
 
   <div class="grid" id="grid">
     <div class="container">
@@ -17,7 +28,7 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="1" data-surpresa="A sua pele pálida é o contraste perfeito com seus cabelos ruvios">🎁</div>
+      <div class="box" data-index="1" data-surpresa="A sua pele pálida combina perfeitamente com seu cabelo loiro-escuro">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -41,7 +52,7 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="7" data-surpresa="Te amar é melhor do que escrever código e montar computador">🎁</div>
+      <div class="box" data-index="7" data-surpresa="Te amar é melhor do que montar computador e escrever código">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -49,7 +60,7 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="9" data-surpresa="Seu cabelo liso, vermelho como o pôr do sol, ilumina todos os meus pensamentos">🎁</div>
+      <div class="box" data-index="9" data-surpresa="Seu cabelo liso, em tom loiro-escuro, ilumina todos os meus pensamentos">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -57,7 +68,7 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="11" data-surpresa="Você parece ter saído de um conto de fadas, com esse cabelo ruivo que encanta meu coração">🎁</div>
+      <div class="box" data-index="11" data-surpresa="Você parece ter saído de um conto de fadas, com esses olhos que encanta meu coração">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -76,15 +87,15 @@
       <div class="box" data-index="15" data-surpresa="Você toda brava e eu todo brincalhão, combinação perfeita">🎁</div>
       <div class="timer"></div>
     </div><div class="container">
-      <div class="box" data-index="16" data-surpresa="Seu rostinho corado e seu cabelo ruivo fazem qualquer obra de arte parecer simples">🎁</div>
+      <div class="box" data-index="16" data-surpresa="Seu rostinho corado e seu cabelo fazem qualquer arte parecer simples">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="17" data-surpresa="Não existe palavra capaz de descrever seus olhos, suas bochechas rosadas e seu lindo cabelo ruivo">🎁</div>
+      <div class="box" data-index="17" data-surpresa="Não existe palavra capaz de descrever seus olhos, suas bochechas rosadas e seu lindo jeito de ser">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="18" data-surpresa="Nem Da Vinci conseguiria pintar o brilho do seu cabelo vermelho e fazer um sorriso tão encantador igual o seu">🎁</div>
+      <div class="box" data-index="18" data-surpresa="Nem Da Vinci conseguiria pintar o brilho do seu cabelo e criar um sorriso tão encantador quanto o seu">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -112,7 +123,7 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="25" data-surpresa="Me perdi no brilho dos seus olhos e no reflexo do seu cabelo ruivo... e nem quero voltar">🎁</div>
+      <div class="box" data-index="25" data-surpresa="Me perdi no brilho dos seus olhos e nos reflexos do seu cabelo... e nem quero voltar">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -124,11 +135,11 @@
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="28" data-surpresa="Você é única. Seu olhar, seu rostinho corado e seu cabelo vermelho fazem meu coração acelerar">🎁</div>
+      <div class="box" data-index="28" data-surpresa="Você é única. Seu olhar, seu rostinho corado e seu cabelo loiro-escuro fazem meu coração acelerar">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
-      <div class="box" data-index="29" data-surpresa="No meu coração só existe espaço para sua voz, seu sorriso e o brilho do seu cabelo ruivo">🎁</div>
+      <div class="box" data-index="29" data-surpresa="No meu coração só existe espaço para sua voz, seu sorriso e o brilho dos seus olhos">🎁</div>
       <div class="timer"></div>
     </div>
     <div class="container">
@@ -140,6 +151,28 @@
       <div class="timer"></div>
     </div>
   </div>
+
+    <section id="historico" class="secao" hidden>
+    <h2>Mensagens que você já abriu 💌</h2>
+    <div id="historico-lista" class="historico-lista"></div>
+  </section>
+
+  <section id="galeria" class="secao" hidden>
+    <h2>Nossos momentos 📸</h2>
+    <div id="galeria-grid" class="galeria-grid"></div>
+  </section>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-fechar" type="button" aria-label="Fechar">✕</button>
+    <button class="lb-nav lb-ant" type="button" aria-label="Foto anterior">‹</button>
+    <figure>
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-legenda"></figcaption>
+    </figure>
+    <button class="lb-nav lb-prox" type="button" aria-label="Próxima foto">›</button>
+  </div>
+
+  <footer class="rodape">Feito com amor 💖</footer>
 
   <div id="coracoes"></div>
 
