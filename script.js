@@ -3,15 +3,6 @@ const CONFIG = {
   // Data em que vocês começaram (AAAA-MM-DD). Deixe "" para esconder o contador.
   dataInicio: "",
 
-  // Fotos da galeria: coloque os arquivos na pasta "fotos/".
-  // Fotos que não existirem são ignoradas automaticamente.
-  fotos: [
-    { src: "fotos/foto1.jpg", legenda: "Nosso começo 💕" },
-    { src: "fotos/foto2.jpg", legenda: "Um dia especial" },
-    { src: "fotos/foto3.jpg", legenda: "Sorrindo juntos" },
-    { src: "fotos/foto4.jpg", legenda: "Meu lugar favorito é ao seu lado" },
-  ],
-
   volumeMusica: 0.4, // 0 a 1
   coracoesDeFundo: true,
 };
@@ -283,40 +274,23 @@ function iniciarMusica() {
 }
 
 // ================== GALERIA ==================
+// As fotos ficam direto no index.html; aqui só cuidamos da tela ampliada.
 function iniciarGaleria() {
-  const secao = document.getElementById("galeria");
-  const grid = document.getElementById("galeria-grid");
+  const imgs = Array.from(document.querySelectorAll("#galeria-grid img"));
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbLegenda = document.getElementById("lb-legenda");
-  if (!secao || !grid || !lb) return;
+  if (!imgs.length || !lb) return;
 
-  const carregadas = [];
   let atual = 0;
 
-  CONFIG.fotos.forEach((foto) => {
-    const img = new Image();
-    img.alt = foto.legenda || "Foto";
-    img.loading = "lazy";
-    img.onload = () => {
-      carregadas.push(foto);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "Ver foto: " + (foto.legenda || ""));
-      const idx = carregadas.length - 1;
-      btn.addEventListener("click", () => abrir(idx));
-      btn.appendChild(img);
-      grid.appendChild(btn);
-      secao.hidden = false;
-    };
-    img.src = foto.src; // se não existir, simplesmente não aparece
-  });
-
   function mostrar(i) {
-    atual = (i + carregadas.length) % carregadas.length;
-    lbImg.src = carregadas[atual].src;
-    lbImg.alt = carregadas[atual].legenda || "";
-    lbLegenda.textContent = carregadas[atual].legenda || "";
+    atual = (i + imgs.length) % imgs.length;
+    const img = imgs[atual];
+    const legenda = img.dataset.legenda || "";
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = legenda;
+    lbLegenda.textContent = legenda;
   }
   function abrir(i) {
     mostrar(i);
@@ -325,6 +299,10 @@ function iniciarGaleria() {
   function fechar() {
     lb.hidden = true;
   }
+
+  imgs.forEach((img, i) => {
+    img.parentElement.addEventListener("click", () => abrir(i));
+  });
 
   lb.querySelector(".lb-fechar").addEventListener("click", fechar);
   lb.querySelector(".lb-ant").addEventListener("click", () => mostrar(atual - 1));
